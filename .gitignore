@@ -1,0 +1,12 @@
+.env
+keys.txt
+.venv/
+__pycache__/
+*.pyc
+*.sqlite3
+*.log
+*.pid
+attachments/
+dom_bot.egg-info/
+.pytest_cache/
+.ruff_cache/

@@ -1,0 +1,36 @@
+[project]
+name = "dom-bot"
+version = "0.1.0"
+description = "A Discord health-management bot."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "aiosqlite>=0.20.0",
+    "discord.py>=2.5.0,<3.0.0",
+    "openai>=2.0.0",
+    "pypdf>=5.0.0",
+    "python-dotenv>=1.0.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "ruff>=0.6.0",
+]
+
+[project.scripts]
+dom-bot = "dom_bot.__main__:main"
+dom-bot-bootstrap = "dom_bot.bootstrap:main"
+
+[tool.setuptools.packages.find]
+include = ["dom_bot*"]
+exclude = ["attachments*", "tests*"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
